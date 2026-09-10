@@ -1,6 +1,7 @@
 import connectToDB from "@/lib/db";
 import User from "@/models/User";
 import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
 
 const registerUser = async ({ name, email, password }) => {
     await connectToDB();
@@ -25,4 +26,23 @@ const registerUser = async ({ name, email, password }) => {
     return userWithoutPassword;
 };
 
-export { registerUser };
+const loginUser = async ({ email, password }) => {
+    await connectToDB();
+
+    const user = await User.findOne({ email }).select("+password");
+
+    if (!user) {
+        throw new Error("ایمیل یا رمز عبور اشتباه است");
+    }
+
+    const isPasswordValid = await bcrypt.compare(password, user.password);
+    if (!isPasswordValid) {
+        throw new Error("ایمیل یا رمز عبور اشتباه است");
+    }
+    const userWithoutPassword = user.toObject();
+    delete userWithoutPassword.password;
+
+    return userWithoutPassword;
+};
+
+export { registerUser, loginUser };
