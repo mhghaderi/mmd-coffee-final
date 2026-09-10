@@ -1,0 +1,71 @@
+/* =========================
+   Home Slider Navigation
+   ========================= */
+
+/* افزایش وزن کلاس با تکرار */
+.home-slider.home-slider .swiper-button-next,
+.home-slider.home-slider .swiper-button-prev {
+    width: 44px !important;
+    height: 44px !important;
+    margin-top: -22px !important;
+    border-radius: 9999px !important;
+    background: white !important;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.12) !important;
+    transition: all 0.2s ease !important;
+}
+
+/* آیکون‌ها */
+.home-slider.home-slider .swiper-button-next::after,
+.home-slider.home-slider .swiper-button-prev::after {
+    font-size: 14px !important;
+    font-weight: 700 !important;
+    color: #4a2c24 !important;
+}
+
+/* هاور */
+.home-slider.home-slider .swiper-button-next:hover,
+.home-slider.home-slider .swiper-button-prev:hover {
+    background: #f5f0eb !important;
+    transform: scale(1.05) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18) !important;
+}
+
+/* موقعیت */
+.home-slider.home-slider .swiper-button-next {
+    right: 20px !important;
+}
+
+.home-slider.home-slider .swiper-button-prev {
+    left: 20px !important;
+}
+
+/* غیرفعال */
+.home-slider.home-slider .swiper-button-disabled {
+    opacity: 0.3 !important;
+    pointer-events: none !important;
+}
+
+/* =========================
+   موبایل
+   ========================= */
+@media (max-width: 640px) {
+    .home-slider.home-slider .swiper-button-next,
+    .home-slider.home-slider .swiper-button-prev {
+        width: 34px !important;
+        height: 34px !important;
+        margin-top: -17px !important;
+    }
+
+    .home-slider.home-slider .swiper-button-next::after,
+    .home-slider.home-slider .swiper-button-prev::after {
+        font-size: 11px !important;
+    }
+
+    .home-slider.home-slider .swiper-button-next {
+        right: 10px !important;
+    }
+
+    .home-slider.home-slider .swiper-button-prev {
+        left: 10px !important;
+    }
+}
