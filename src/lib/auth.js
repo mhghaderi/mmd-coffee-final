@@ -14,4 +14,4 @@ const verifyToken = (token) => {
     }
 };
 
-export { generateToken };
+export { generateToken, verifyToken };

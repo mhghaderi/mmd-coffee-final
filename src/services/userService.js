@@ -46,3 +46,4 @@ const loginUser = async ({ email, password }) => {
 };
 
 export { registerUser, loginUser };
+
