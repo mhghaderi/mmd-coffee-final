@@ -44,7 +44,7 @@ export async function GET(request) {
 export async function POST(request) {
     try {
         const token = request.cookies.get("token")?.value;
-        const decoded = await verifyToken(token);
+        const decoded = verifyToken(token);
 
         if (!decoded) {
             return NextResponse.json(
@@ -82,8 +82,7 @@ export async function POST(request) {
         return NextResponse.json(
             {
                 success: false,
-                message: "خطا در ارسال اطلاعات",
-                error: process.env.NODE_ENV === "development" ? e.message : "خطای داخلی سرور",
+                message: process.env.NODE_ENV === "development" ? e.message : "خطای داخلی سرور",
             },
             { status: 500 },
         );

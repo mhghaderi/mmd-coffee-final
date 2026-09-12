@@ -1,8 +1,50 @@
 @import "tailwindcss";
-@custom-variant dark (&:where(.dark , .dark *));
+
+/* تعریف فونت وزیر با وزن‌های مختلف */
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../font/vazir/Vazir-Thin-FD-WOL.woff2") format("woff2");
+    font-weight: 100;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../font/vazir/Vazir-Light-FD-WOL.woff2") format("woff2");
+    font-weight: 300;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../font/vazir/Vazir-FD-WOL.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../font/vazir/Vazir-Medium-FD-WOL.woff2") format("woff2");
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../font/vazir/Vazir-Bold-FD-WOL.woff2") format("woff2");
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-    --font-vazir: var(--font-vazir);
+    --font-vazir: "Vazirmatn", sans-serif;
 
     --color-coffee-50: #faf7f4;
     --color-coffee-100: #f2ebe5;
@@ -29,5 +71,11 @@
 
 body {
     font-family: var(--font-vazir);
+    background-color: var(--color-coffee-50);
+    color: var(--color-coffee-950);
 }
 
+.dark body {
+    background-color: #0d0c0b;
+    color: #f2ebe5;
+}

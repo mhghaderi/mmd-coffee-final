@@ -29,6 +29,7 @@ const userSchema = new mongoose.Schema(
             trim: true,
             default: "",
         },
+        favoriteCategories: [{ type: String, trim: true }],
     },
     { timestamps: true },
 );

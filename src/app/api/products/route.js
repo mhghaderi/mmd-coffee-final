@@ -36,8 +36,7 @@ export async function POST(request) {
         return NextResponse.json(
             {
                 success: false,
-                message: "خطا در ثبت اطلاعات",
-                error: process.env.NODE_ENV === "development" ? e.message : "خطای داخلی سرور",
+                message: process.env.NODE_ENV === "development" ? e.message : "خطای داخلی سرور",
             },
             { status: 400 },
         );

@@ -23,7 +23,8 @@
     "react-select": "^5.10.2",
     "recharts": "^3.8.1",
     "sweetalert": "^2.1.2",
-    "swiper": "^12.2.0"
+    "swiper": "^12.2.0",
+    "zustand": "^5.0.15"
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4",

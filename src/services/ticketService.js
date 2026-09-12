@@ -25,3 +25,22 @@ export const getAllTickets = async () => {
     const tickets = await Ticket.find({}).populate("user", "name email").sort({ createdAt: -1 });
     return tickets;
 };
+
+export const addMessageToTicket = async ({ ticketId, senderId, message }) => {
+    await connectToDB();
+
+    const ticket = await Ticket.findById(ticketId);
+    if (!ticket) {
+        throw new Error("تیکت مورد نظر یافت نشد");
+    }
+
+    ticket.messages.push({
+        sender: senderId,
+        message,
+    });
+
+    ticket.status = "OPEN";
+
+    await ticket.save();
+    return ticket;
+};
