@@ -28,7 +28,7 @@ const commentSchema = new mongoose.Schema(
             min: 1,
             max: 5,
         },
-        isRecommended: { type: boolean, default: true },
+        isRecommended: { type: Boolean, default: true },
         status: {
             type: String,
             enum: ["PENDING", "APPROVED", "REJECTED"],
